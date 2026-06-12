@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styleIdeas.css">
+</head>
+<body class="theme-purple-blue">
+    <div class="todo-container">
+        <header class="top-bar">
+            <div>
+                <h1>To-Do List</h1>
+                <p class="subtitle">Organize tasks, set priorities, and track progress.</p>
+            </div>
+            <button class="mode-toggle" id="mode-toggle" title="Toggle Dark Mode">Dark</button>
+        </header>
+
+        <section class="theme-row">
+            <span>Theme</span>
+            <div class="theme-selector" id="theme-selector">
+                <button class="theme-btn active" data-theme="purple-blue" aria-label="Purple Blue theme"></button>
+                <button class="theme-btn" data-theme="red-yellow" aria-label="Red Yellow theme"></button>
+                <button class="theme-btn" data-theme="green-blue" aria-label="Green Blue theme"></button>
+                <button class="theme-btn" data-theme="purple-pink" aria-label="Purple Pink theme"></button>
+                <button class="theme-btn" data-theme="orange-yellow" aria-label="Orange Yellow theme"></button>
+            </div>
+        </section>
+
+        <form class="task-form" id="task-form">
+            <div class="task-field">
+                <label for="new-task">Task</label>
+                <input type="text" id="new-task" placeholder="Add a new task..." autocomplete="off" autofocus>
+            </div>
+
+            <div class="task-field date-time-row">
+                <div>
+                    <label for="task-date">Date</label>
+                    <input type="date" id="task-date">
+                </div>
+                <div>
+                    <label for="task-time">Time</label>
+                    <input type="time" id="task-time">
+                </div>
+            </div>
+
+            <div class="task-field small-fields">
+                <div>
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button type="submit" id="add-btn">Add Task</button>
+            </div>
+        </form>
+
+        <section class="task-meta">
+            <div id="total-task">0 tasks</div>
+            <div id="completed-task">0 completed</div>
+        </section>
+
+        <section class="task-filters" aria-label="Task filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <section class="task-list" id="task-list">
+            <div class="empty-state">
+                <strong>No tasks yet</strong>
+                <p>Add your first task to get started.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="scriptLogic.js"></script>
+</body>
+</html>
